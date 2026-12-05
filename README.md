@@ -13,7 +13,7 @@ Security · Data · Public equities · Ideas · Cloud environment
 ![Languages](https://img.shields.io/badge/docs-Arabic_%2B_English-7c3aed?style=flat-square)
 ![Content](https://img.shields.io/badge/original_content-preserved-475569?style=flat-square)
 
-[المهارات / Catalog](#catalog) · [البداية / Quick start](#quick-start) · [دليل الاستخدام / Usage guide](docs/USAGE.md) · [تقرير الاستيراد / Import report](IMPORT-REPORT.md)
+[المهارات / Catalog](#catalog) · [البداية / Quick start](#quick-start) · [دليل الاستخدام / Usage guide](docs/USAGE.md) · [الاعتماديات / Dependencies](docs/DEPENDENCIES.md) · [تقرير الاستيراد / Import report](IMPORT-REPORT.md)
 
 </div>
 
@@ -29,6 +29,8 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 ## فهرس المهارات / Skill catalog
 
+**حالة الموارد / Resources:** «متطلبات خارجية» تعني أن الفهرس يسجّل مسارات غير مرفقة. «لا مسارات خارجية مسجّلة» لا يعني أن المهارة اختُبرت. / “External requirements” means the inventory lists unbundled paths. “No external paths listed” is not an execution guarantee. See the [offline readiness check](docs/USAGE.md#check-listed-prerequisites).
+
 | المجال / Category | العدد / Count | المجال / Scope |
 | :--- | :---: | :--- |
 | [الأمان / Security](#security) | 15 | الفحص والإصلاح والتحقق / Audit, remediation, verification |
@@ -43,21 +45,21 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 | المهارة / Skill | الشرح بالعربية | English overview | الروابط / Links |
 | :--- | :--- | :--- | :--- |
-| `assess-patch-risk` | تقييم أثر تعديل ثابت على سلوك البرنامج ومخاطر الانحدار وإمكانية الدمج. | Assess an immutable patch’s runtime impact, regression risk, and merge eligibility. | [الشرح / Guide](docs/skills/assess-patch-risk.md) · [SKILL.md](skills/assess-patch-risk/SKILL.md) |
-| `attack-path-analysis` | تتبّع نتيجة أمنية محددة من مدخل المهاجم إلى الأثر مع معايرة الشدة. | Trace a specific security finding from attacker-controlled input to impact and calibrate severity. | [الشرح / Guide](docs/skills/attack-path-analysis.md) · [SKILL.md](skills/attack-path-analysis/SKILL.md) |
-| `deep-security-scan` | تنفيذ جولات مستقلة من فحص المستودع لتقليل احتمال تفويت ثغرات. | Run independent repository audits to reduce missed findings. | [الشرح / Guide](docs/skills/deep-security-scan.md) · [SKILL.md](skills/deep-security-scan/SKILL.md) |
-| `define-security-policy` | صياغة أو مراجعة SECURITY.md لتحديد الحدود الأمنية وما يستحق المراجعة. | Define or review SECURITY.md to establish security boundaries and review scope. | [الشرح / Guide](docs/skills/define-security-policy.md) · [SKILL.md](skills/define-security-policy/SKILL.md) |
-| `finding-discovery` | اكتشاف مشكلات أمنية محتملة كمرحلة متخصصة أو عند طلبها صراحة. | Discover candidate security issues as a dedicated phase or explicit task. | [الشرح / Guide](docs/skills/finding-discovery.md) · [SKILL.md](skills/finding-discovery/SKILL.md) |
-| `fix-finding` | إصلاح ثغرة محددة مع التحقق من المعالجة وتأثيرها على السلوك. | Remediate a specific vulnerability and check the fix’s behavior. | [الشرح / Guide](docs/skills/fix-finding.md) · [SKILL.md](skills/fix-finding/SKILL.md) |
-| `propose-security-hardening` | اقتراح حلول بنيوية تعالج الأسباب المشتركة بدل الاكتفاء بإصلاح منفرد. | Propose structural improvements addressing systemic security causes. | [الشرح / Guide](docs/skills/propose-security-hardening.md) · [SKILL.md](skills/propose-security-hardening/SKILL.md) |
-| `security-diff-scan` | مراجعة التغييرات في PR أو commit أو فرع أو ملفات العمل بحثًا عن ثغرات. | Review a PR, commit, branch diff, or working-tree patch for vulnerabilities. | [الشرح / Guide](docs/skills/security-diff-scan.md) · [SKILL.md](skills/security-diff-scan/SKILL.md) |
-| `security-scan` | فحص أمني مرة واحدة لمستودع أو نطاق محدد دون فرق تغييرات. | Run a single-pass security audit of a repository or scoped paths without a diff. | [الشرح / Guide](docs/skills/security-scan.md) · [SKILL.md](skills/security-scan/SKILL.md) |
-| `threat-model` | توضيح الأصول والمهاجمين وحدود الثقة ومسارات التهديد استنادًا إلى المصدر. | Model assets, attackers, trust boundaries, and threats from source evidence. | [الشرح / Guide](docs/skills/threat-model.md) · [SKILL.md](skills/threat-model/SKILL.md) |
-| `track-findings` | تحويل نتائج أمنية مختارة إلى سجلات في أدوات التتبع مع منع التكرار. | Track selected security findings with duplicate checks and reviewed writes. | [الشرح / Guide](docs/skills/track-findings.md) · [SKILL.md](skills/track-findings/SKILL.md) |
-| `triage-finding` | تقييم أثر تقرير أمني وارد على المستودع بتحليل ثابت. | Assess a supplied security report’s repository impact through static analysis. | [الشرح / Guide](docs/skills/triage-finding.md) · [SKILL.md](skills/triage-finding/SKILL.md) |
-| `validation` | تحديد ما إذا كانت نتيجة أمنية محتملة صحيحة اعتمادًا على الأدلة. | Determine whether a candidate security finding is valid. | [الشرح / Guide](docs/skills/validation.md) · [SKILL.md](skills/validation/SKILL.md) |
-| `verify-fix` | التحقق عند الطلب من أن إصلاحًا موجودًا يعالج ثغرة معروفة. | Verify on request that an existing fix remediates a reported vulnerability. | [الشرح / Guide](docs/skills/verify-fix.md) · [SKILL.md](skills/verify-fix/SKILL.md) |
-| `vulnerability-writeup` | تحويل الملاحظات والأدلة إلى تقرير ثغرة واضح وقابل للمراجعة. | Turn vulnerability notes and evidence into a clear, reviewable report. | [الشرح / Guide](docs/skills/vulnerability-writeup.md) · [SKILL.md](skills/vulnerability-writeup/SKILL.md) |
+| `assess-patch-risk` | تقييم أثر تعديل ثابت على سلوك البرنامج ومخاطر الانحدار وإمكانية الدمج. | Assess an immutable patch’s runtime impact, regression risk, and merge eligibility. | [الشرح / Guide](docs/skills/assess-patch-risk.md) · [SKILL.md](skills/assess-patch-risk/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#assess-patch-risk) |
+| `attack-path-analysis` | تتبّع نتيجة أمنية محددة من مدخل المهاجم إلى الأثر مع معايرة الشدة. | Trace a specific security finding from attacker-controlled input to impact and calibrate severity. | [الشرح / Guide](docs/skills/attack-path-analysis.md) · [SKILL.md](skills/attack-path-analysis/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#attack-path-analysis) |
+| `deep-security-scan` | تنفيذ جولات مستقلة من فحص المستودع لتقليل احتمال تفويت ثغرات. | Run independent repository audits to reduce missed findings. | [الشرح / Guide](docs/skills/deep-security-scan.md) · [SKILL.md](skills/deep-security-scan/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#deep-security-scan) |
+| `define-security-policy` | صياغة أو مراجعة SECURITY.md لتحديد الحدود الأمنية وما يستحق المراجعة. | Define or review SECURITY.md to establish security boundaries and review scope. | [الشرح / Guide](docs/skills/define-security-policy.md) · [SKILL.md](skills/define-security-policy/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#define-security-policy) |
+| `finding-discovery` | اكتشاف مشكلات أمنية محتملة كمرحلة متخصصة أو عند طلبها صراحة. | Discover candidate security issues as a dedicated phase or explicit task. | [الشرح / Guide](docs/skills/finding-discovery.md) · [SKILL.md](skills/finding-discovery/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#finding-discovery) |
+| `fix-finding` | إصلاح ثغرة محددة مع التحقق من المعالجة وتأثيرها على السلوك. | Remediate a specific vulnerability and check the fix’s behavior. | [الشرح / Guide](docs/skills/fix-finding.md) · [SKILL.md](skills/fix-finding/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#fix-finding) |
+| `propose-security-hardening` | اقتراح حلول بنيوية تعالج الأسباب المشتركة بدل الاكتفاء بإصلاح منفرد. | Propose structural improvements addressing systemic security causes. | [الشرح / Guide](docs/skills/propose-security-hardening.md) · [SKILL.md](skills/propose-security-hardening/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#propose-security-hardening) |
+| `security-diff-scan` | مراجعة التغييرات في PR أو commit أو فرع أو ملفات العمل بحثًا عن ثغرات. | Review a PR, commit, branch diff, or working-tree patch for vulnerabilities. | [الشرح / Guide](docs/skills/security-diff-scan.md) · [SKILL.md](skills/security-diff-scan/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#security-diff-scan) |
+| `security-scan` | فحص أمني مرة واحدة لمستودع أو نطاق محدد دون فرق تغييرات. | Run a single-pass security audit of a repository or scoped paths without a diff. | [الشرح / Guide](docs/skills/security-scan.md) · [SKILL.md](skills/security-scan/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#security-scan) |
+| `threat-model` | توضيح الأصول والمهاجمين وحدود الثقة ومسارات التهديد استنادًا إلى المصدر. | Model assets, attackers, trust boundaries, and threats from source evidence. | [الشرح / Guide](docs/skills/threat-model.md) · [SKILL.md](skills/threat-model/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#threat-model) |
+| `track-findings` | تحويل نتائج أمنية مختارة إلى سجلات في أدوات التتبع مع منع التكرار. | Track selected security findings with duplicate checks and reviewed writes. | [الشرح / Guide](docs/skills/track-findings.md) · [SKILL.md](skills/track-findings/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#track-findings) |
+| `triage-finding` | تقييم أثر تقرير أمني وارد على المستودع بتحليل ثابت. | Assess a supplied security report’s repository impact through static analysis. | [الشرح / Guide](docs/skills/triage-finding.md) · [SKILL.md](skills/triage-finding/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#triage-finding) |
+| `validation` | تحديد ما إذا كانت نتيجة أمنية محتملة صحيحة اعتمادًا على الأدلة. | Determine whether a candidate security finding is valid. | [الشرح / Guide](docs/skills/validation.md) · [SKILL.md](skills/validation/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#validation) |
+| `verify-fix` | التحقق عند الطلب من أن إصلاحًا موجودًا يعالج ثغرة معروفة. | Verify on request that an existing fix remediates a reported vulnerability. | [الشرح / Guide](docs/skills/verify-fix.md) · [SKILL.md](skills/verify-fix/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#verify-fix) |
+| `vulnerability-writeup` | تحويل الملاحظات والأدلة إلى تقرير ثغرة واضح وقابل للمراجعة. | Turn vulnerability notes and evidence into a clear, reviewable report. | [الشرح / Guide](docs/skills/vulnerability-writeup.md) · [SKILL.md](skills/vulnerability-writeup/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#vulnerability-writeup) |
 
 <a id="data"></a>
 
@@ -65,21 +67,21 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 | المهارة / Skill | الشرح بالعربية | English overview | الروابط / Links |
 | :--- | :--- | :--- | :--- |
-| `analyze-data-quality` | فحص موثوقية البيانات من حيث الحداثة والتكرار والقيم الناقصة والربط. | Investigate freshness, duplicates, missingness, and join quality. | [الشرح / Guide](docs/skills/analyze-data-quality.md) · [SKILL.md](skills/analyze-data-quality/SKILL.md) |
-| `build-dashboard` | بناء لوحة تفاعلية تربط المؤشرات والمرئيات بمصادر قابلة للفحص. | Build an interactive dashboard with inspectable source-backed metrics. | [الشرح / Guide](docs/skills/build-dashboard.md) · [SKILL.md](skills/build-dashboard/SKILL.md) |
-| `build-report` | تقديم إجابة تحليلية منظمة ومدعومة بالأدلة لجمهور محدد. | Produce a structured, evidence-backed analytical answer for a defined audience. | [الشرح / Guide](docs/skills/build-report.md) · [SKILL.md](skills/build-report/SKILL.md) |
-| `create-data-context` | حفظ تعريفات البيانات والتفضيلات والتعليمات ليستفاد منها في تحليلات لاحقة. | Preserve data definitions, preferences, and instructions for future analysis. | [الشرح / Guide](docs/skills/create-data-context.md) · [SKILL.md](skills/create-data-context/SKILL.md) |
-| `design-kpis` | اختيار مؤشرات تقيس النجاح مع تعريفات وأهداف وضوابط قياس. | Design success metrics with definitions, targets, and guardrails. | [الشرح / Guide](docs/skills/design-kpis.md) · [SKILL.md](skills/design-kpis/SKILL.md) |
-| `gather-business-context` | جمع المعلومات التي تؤثر في تفسير السؤال قبل التحليل. | Gather decision-shaping context before analysis. | [الشرح / Guide](docs/skills/gather-business-context.md) · [SKILL.md](skills/gather-business-context/SKILL.md) |
-| `index` | تحديد سير عمل البيانات المناسب للسؤال والنتيجة المطلوبة. | Route data questions to the appropriate analytical workflow. | [الشرح / Guide](docs/skills/index.md) · [SKILL.md](skills/index/SKILL.md) |
-| `jupyter-notebooks` | إنشاء أو مراجعة دفاتر SQL وPython توثق التحليل وتسمح بإعادته. | Create or review SQL and Python notebooks for reproducible analysis. | [الشرح / Guide](docs/skills/jupyter-notebooks.md) · [SKILL.md](skills/jupyter-notebooks/SKILL.md) |
-| `kpi-reporting` | عرض حالة المؤشرات ومقارنتها بالأهداف مع تفسير الانحرافات المدعومة. | Report metric status against targets and explain validated drivers. | [الشرح / Guide](docs/skills/kpi-reporting.md) · [SKILL.md](skills/kpi-reporting/SKILL.md) |
-| `market-sizing` | تقدير حجم السوق أو الفرصة بافتراضات معلنة ومصادر واضحة. | Estimate market or opportunity size with transparent assumptions and sources. | [الشرح / Guide](docs/skills/market-sizing.md) · [SKILL.md](skills/market-sizing/SKILL.md) |
-| `metric-diagnostics` | التحقق من أسباب تغير مؤشر أو اختلافه عن المتوقع. | Investigate why a metric changed or differs from expectation. | [الشرح / Guide](docs/skills/metric-diagnostics.md) · [SKILL.md](skills/metric-diagnostics/SKILL.md) |
-| `product-business-analysis` | استخدام البيانات لتقييم البدائل ودعم توصية مرتبطة بقرار محدد. | Use data to compare alternatives and support a concrete decision. | [الشرح / Guide](docs/skills/product-business-analysis.md) · [SKILL.md](skills/product-business-analysis/SKILL.md) |
-| `publish-artifact-to-sites` | نشر منتج تحليلي موجود عبر أدوات Sites مع التحقق من الحزمة والوصول. | Publish an existing analytical artifact through Sites with packaging and access checks. | [الشرح / Guide](docs/skills/publish-artifact-to-sites.md) · [SKILL.md](skills/publish-artifact-to-sites/SKILL.md) |
-| `validate-data` | مراجعة المنهجية والمصادر والحسابات والمرئيات والاستنتاجات. | Review methodology, sources, calculations, visuals, and conclusions. | [الشرح / Guide](docs/skills/validate-data.md) · [SKILL.md](skills/validate-data/SKILL.md) |
-| `visualize-data` | تصميم رسوم كمية واضحة والتحقق من المقاييس والسياق والمصدر. | Design clear quantitative charts and verify scales, context, and provenance. | [الشرح / Guide](docs/skills/visualize-data.md) · [SKILL.md](skills/visualize-data/SKILL.md) |
+| `analyze-data-quality` | فحص موثوقية البيانات من حيث الحداثة والتكرار والقيم الناقصة والربط. | Investigate freshness, duplicates, missingness, and join quality. | [الشرح / Guide](docs/skills/analyze-data-quality.md) · [SKILL.md](skills/analyze-data-quality/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#analyze-data-quality) |
+| `build-dashboard` | بناء لوحة تفاعلية تربط المؤشرات والمرئيات بمصادر قابلة للفحص. | Build an interactive dashboard with inspectable source-backed metrics. | [الشرح / Guide](docs/skills/build-dashboard.md) · [SKILL.md](skills/build-dashboard/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#build-dashboard) |
+| `build-report` | تقديم إجابة تحليلية منظمة ومدعومة بالأدلة لجمهور محدد. | Produce a structured, evidence-backed analytical answer for a defined audience. | [الشرح / Guide](docs/skills/build-report.md) · [SKILL.md](skills/build-report/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#build-report) |
+| `create-data-context` | حفظ تعريفات البيانات والتفضيلات والتعليمات ليستفاد منها في تحليلات لاحقة. | Preserve data definitions, preferences, and instructions for future analysis. | [الشرح / Guide](docs/skills/create-data-context.md) · [SKILL.md](skills/create-data-context/SKILL.md) · [لا مسارات خارجية مسجّلة / No external paths listed](docs/DEPENDENCIES.md#create-data-context) |
+| `design-kpis` | اختيار مؤشرات تقيس النجاح مع تعريفات وأهداف وضوابط قياس. | Design success metrics with definitions, targets, and guardrails. | [الشرح / Guide](docs/skills/design-kpis.md) · [SKILL.md](skills/design-kpis/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#design-kpis) |
+| `gather-business-context` | جمع المعلومات التي تؤثر في تفسير السؤال قبل التحليل. | Gather decision-shaping context before analysis. | [الشرح / Guide](docs/skills/gather-business-context.md) · [SKILL.md](skills/gather-business-context/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#gather-business-context) |
+| `index` | تحديد سير عمل البيانات المناسب للسؤال والنتيجة المطلوبة. | Route data questions to the appropriate analytical workflow. | [الشرح / Guide](docs/skills/index.md) · [SKILL.md](skills/index/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#index) |
+| `jupyter-notebooks` | إنشاء أو مراجعة دفاتر SQL وPython توثق التحليل وتسمح بإعادته. | Create or review SQL and Python notebooks for reproducible analysis. | [الشرح / Guide](docs/skills/jupyter-notebooks.md) · [SKILL.md](skills/jupyter-notebooks/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#jupyter-notebooks) |
+| `kpi-reporting` | عرض حالة المؤشرات ومقارنتها بالأهداف مع تفسير الانحرافات المدعومة. | Report metric status against targets and explain validated drivers. | [الشرح / Guide](docs/skills/kpi-reporting.md) · [SKILL.md](skills/kpi-reporting/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#kpi-reporting) |
+| `market-sizing` | تقدير حجم السوق أو الفرصة بافتراضات معلنة ومصادر واضحة. | Estimate market or opportunity size with transparent assumptions and sources. | [الشرح / Guide](docs/skills/market-sizing.md) · [SKILL.md](skills/market-sizing/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#market-sizing) |
+| `metric-diagnostics` | التحقق من أسباب تغير مؤشر أو اختلافه عن المتوقع. | Investigate why a metric changed or differs from expectation. | [الشرح / Guide](docs/skills/metric-diagnostics.md) · [SKILL.md](skills/metric-diagnostics/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#metric-diagnostics) |
+| `product-business-analysis` | استخدام البيانات لتقييم البدائل ودعم توصية مرتبطة بقرار محدد. | Use data to compare alternatives and support a concrete decision. | [الشرح / Guide](docs/skills/product-business-analysis.md) · [SKILL.md](skills/product-business-analysis/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#product-business-analysis) |
+| `publish-artifact-to-sites` | نشر منتج تحليلي موجود عبر أدوات Sites مع التحقق من الحزمة والوصول. | Publish an existing analytical artifact through Sites with packaging and access checks. | [الشرح / Guide](docs/skills/publish-artifact-to-sites.md) · [SKILL.md](skills/publish-artifact-to-sites/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#publish-artifact-to-sites) |
+| `validate-data` | مراجعة المنهجية والمصادر والحسابات والمرئيات والاستنتاجات. | Review methodology, sources, calculations, visuals, and conclusions. | [الشرح / Guide](docs/skills/validate-data.md) · [SKILL.md](skills/validate-data/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#validate-data) |
+| `visualize-data` | تصميم رسوم كمية واضحة والتحقق من المقاييس والسياق والمصدر. | Design clear quantitative charts and verify scales, context, and provenance. | [الشرح / Guide](docs/skills/visualize-data.md) · [SKILL.md](skills/visualize-data/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#visualize-data) |
 
 <a id="investing"></a>
 
@@ -87,7 +89,7 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 | المهارة / Skill | الشرح بالعربية | English overview | الروابط / Links |
 | :--- | :--- | :--- | :--- |
-| `public-equity-investing` | توجيه بحث الشركات المدرجة والتقييم والأرباح والأطروحات الاستثمارية. | Route listed-company research, valuation, earnings, and investment thesis work. | [الشرح / Guide](docs/skills/public-equity-investing.md) · [SKILL.md](skills/public-equity-investing/SKILL.md) |
+| `public-equity-investing` | توجيه بحث الشركات المدرجة والتقييم والأرباح والأطروحات الاستثمارية. | Route listed-company research, valuation, earnings, and investment thesis work. | [الشرح / Guide](docs/skills/public-equity-investing.md) · [SKILL.md](skills/public-equity-investing/SKILL.md) · [متطلبات خارجية / External requirements](docs/DEPENDENCIES.md#public-equity-investing) |
 
 <a id="ideas"></a>
 
@@ -95,7 +97,7 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 | المهارة / Skill | الشرح بالعربية | English overview | الروابط / Links |
 | :--- | :--- | :--- | :--- |
-| `ai-shark-tank-council` | اختبار فكرة مشروع عبر ستة أدوار ورئيس مجلس قبل إصدار قرار مدعوم بالأدلة. | Evaluate a business idea through six roles and a chair before issuing an evidence-backed decision. | [الشرح / Guide](docs/skills/ai-shark-tank-council.md) · [SKILL.md](skills/ai-shark-tank-council/SKILL.md) |
+| `ai-shark-tank-council` | اختبار فكرة مشروع عبر ستة أدوار ورئيس مجلس قبل إصدار قرار مدعوم بالأدلة. | Evaluate a business idea through six roles and a chair before issuing an evidence-backed decision. | [الشرح / Guide](docs/skills/ai-shark-tank-council.md) · [SKILL.md](skills/ai-shark-tank-council/SKILL.md) · [لا مسارات خارجية مسجّلة / No external paths listed](docs/DEPENDENCIES.md#ai-shark-tank-council) |
 
 <a id="environment"></a>
 
@@ -103,7 +105,7 @@ Security · Data · Public equities · Ideas · Cloud environment
 
 | المهارة / Skill | الشرح بالعربية | English overview | الروابط / Links |
 | :--- | :--- | :--- | :--- |
-| `setup` | تجهيز المستودعات وتثبيت المتطلبات والتحقق من سير التطوير وحفظ تعليمات الإعداد. | Prepare repositories, install prerequisites, verify development, and save reusable setup instructions. | [الشرح / Guide](docs/skills/setup.md) · [SKILL.md](skills/setup/SKILL.md) |
+| `setup` | تجهيز المستودعات وتثبيت المتطلبات والتحقق من سير التطوير وحفظ تعليمات الإعداد. | Prepare repositories, install prerequisites, verify development, and save reusable setup instructions. | [الشرح / Guide](docs/skills/setup.md) · [SKILL.md](skills/setup/SKILL.md) · [لا مسارات خارجية مسجّلة / No external paths listed](docs/DEPENDENCIES.md#setup) |
 
 <a id="quick-start"></a>
 

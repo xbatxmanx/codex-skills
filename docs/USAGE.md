@@ -26,7 +26,8 @@
 ```bash
 # من جذر مشروعك، مع تعديل مسار المكتبة.
 mkdir -p .agents/skills
-cp -Rn /path/to/codex-skills/skills/assess-patch-risk .agents/skills/
+python3 /path/to/codex-skills/scripts/check_skill_readiness.py ai-shark-tank-council &&
+  cp -Rn /path/to/codex-skills/skills/ai-shark-tank-council .agents/skills/
 ```
 
 قد يحتاج Codex إلى جلسة جديدة لاكتشاف المهارة. بعد اكتشافها استخدم `$` مع اسمها، وأرفق هدفًا محددًا أو مدخلات مناسبة.
@@ -96,7 +97,8 @@ Copy the complete folder, including references, scripts, specifications, agents,
 ```bash
 # From your project root; replace the library path.
 mkdir -p .agents/skills
-cp -Rn /path/to/codex-skills/skills/ai-shark-tank-council .agents/skills/
+python3 /path/to/codex-skills/scripts/check_skill_readiness.py ai-shark-tank-council &&
+  cp -Rn /path/to/codex-skills/skills/ai-shark-tank-council .agents/skills/
 ```
 
 Start a new Codex session if needed for discovery. Invoke the skill with `$` and a concrete task:
@@ -107,7 +109,13 @@ $ai-shark-tank-council Evaluate this idea in economic mode. Respond in English.
 
 Some original skills default to a particular response language. Request the desired language explicitly. Bilingual documentation does not change the original skill’s rules.
 
+<a id="check-listed-prerequisites"></a>
+
 ### Dependencies and unavailable resources
+
+Run `python3 scripts/check_skill_readiness.py <skill-folder>` from the library root. This reads the shipped dependency inventory without running the skill. Exit 0 means no external paths are listed; exit 1 lists missing or external paths; exit 2 means the name or inventory could not be checked. Runtime tools and permissions still require review.
+
+الفحص يقرأ قائمة المسارات الموثّقة دون تشغيل المهارة. النتيجة 0 لا تعني نجاح تشغيل المهارة. النتيجة 1 تعرض المسارات الخارجية، والنتيجة 2 تعني تعذر فحص الاسم أو القائمة.
 
 Copying a skill does not install its source plugin, MCP tools, connectors, or external-service permissions. Original links may reference shared resources outside the folder or companion skills that are not included. Review the [import report](../IMPORT-REPORT.md) and [manifest](../IMPORT-MANIFEST.json) before use.
 
