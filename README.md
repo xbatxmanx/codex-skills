@@ -8,12 +8,9 @@
 
 Security · Data · Public equities · Ideas · Cloud environment
 
-![Skills](https://img.shields.io/badge/skills-33-2563eb?style=flat-square)
-![Supporting files](https://img.shields.io/badge/supporting_files-42-0f766e?style=flat-square)
-![Languages](https://img.shields.io/badge/docs-Arabic_%2B_English-7c3aed?style=flat-square)
-![Content](https://img.shields.io/badge/original_content-preserved-475569?style=flat-square)
+**33 skills · 42 supporting files · Arabic + English guides**
 
-[المهارات / Catalog](#catalog) · [البداية / Quick start](#quick-start) · [دليل الاستخدام / Usage guide](docs/USAGE.md) · [الاعتماديات / Dependencies](docs/DEPENDENCIES.md) · [تقرير الاستيراد / Import report](IMPORT-REPORT.md)
+[المهارات / Catalog](#catalog) · [البداية / Quick start](#quick-start) · [دليل الاستخدام / Usage guide](docs/USAGE.md) · [الاعتماديات / Dependencies](docs/DEPENDENCIES.md)
 
 </div>
 
@@ -166,7 +163,6 @@ codex-skills/
 | [سجل المصادر / Manifest](IMPORT-MANIFEST.json) | مصادر الملفات وبصماتها / File sources and SHA-256 hashes |
 
 الشرح ثنائي اللغة موجود خارج ملفات المهارات الأصلية. لم تُضف مهارة CEO أو مهارة تعليم الصيدلة. / Bilingual explanations are separate from original skill files. The CEO and pharmacy tutoring skills are not included.
-
 
 ## الجودة والحقوق / Quality and rights
 
